@@ -1,0 +1,30 @@
+openapi: 3.0.3
+info:
+  title: OptiClient API
+  version: 1.0.0
+  description: API REST para la gestión de OptiClient.
+servers:
+  - url: /api
+paths:
+  /auth/login:
+    post:
+      summary: Iniciar sesión
+      responses:
+        '200':
+          description: Inicio de sesión exitoso
+        '400':
+          description: Datos inválidos
+  /clientes:
+    get:
+      summary: Listar clientes
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Lista de clientes
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

@@ -1,0 +1,29 @@
+CREATE TABLE IF NOT EXISTS mensajes_chat (
+  id SERIAL PRIMARY KEY,
+  id_cliente INTEGER NOT NULL REFERENCES clientes(id) ON DELETE CASCADE,
+  id_pedido INTEGER NOT NULL REFERENCES pedidos(id) ON DELETE CASCADE,
+  estado VARCHAR(20) DEFAULT 'en_espera',
+  created_at TIMESTAMP DEFAULT NOW(),
+  updated_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS mensajes_chat_mensajes (
+  id SERIAL PRIMARY KEY,
+  id_ticket INTEGER NOT NULL REFERENCES mensajes_chat(id) ON DELETE CASCADE,
+  remitente VARCHAR(20) NOT NULL,
+  id_remitente INTEGER NOT NULL,
+  texto TEXT NOT NULL,
+  leido BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS notificaciones (
+  id SERIAL PRIMARY KEY,
+  id_usuario INTEGER NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+  titulo VARCHAR(255) NOT NULL,
+  mensaje TEXT,
+  tipo VARCHAR(50) NOT NULL DEFAULT 'pedido',
+  id_referencia INTEGER,
+  leida BOOLEAN DEFAULT FALSE,
+  fecha TIMESTAMP DEFAULT NOW()
+);
